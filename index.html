@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090817">
+  <meta name="description" content="TORIKO CITY G77 oficiální doména. Sleduj nás na TikToku, YouTube a Instagramu a vstup do města.">
+  <title>TORIKO CITY G77 - Oficiální web</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f7f5ff;
+      background: #090817;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --gold: #f6c94b;
+      --cyan: #62d4ff;
+      --pink: #ff70ce;
+      --muted: #b9b3d0;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; }
+    .scene {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(106, 42, 168, .3), transparent 48%),
+        radial-gradient(ellipse at 85% 30%, rgba(255, 57, 169, .13), transparent 37%),
+        linear-gradient(180deg, #090817 0%, #130d26 62%, #070711 100%);
+    }
+    .scene::before {
+      position: absolute;
+      right: 12%;
+      top: 11%;
+      width: clamp(46px, 8vw, 76px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fffbdc, #d4caff 48%, #8b80bd 72%);
+      box-shadow: 0 0 32px rgba(224, 219, 255, .55), 0 0 90px rgba(168, 129, 255, .25);
+      content: "";
+    }
+    .scene::after {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, #ff70ce 50%, transparent 100%),
+        radial-gradient(2px 2px at 76% 18%, #62ddff 50%, transparent 100%),
+        radial-gradient(2px 2px at 45% 37%, #c47cff 50%, transparent 100%),
+        radial-gradient(2px 2px at 90% 54%, #ff70ce 50%, transparent 100%),
+        radial-gradient(2px 2px at 24% 59%, #62ddff 50%, transparent 100%);
+      content: "";
+      pointer-events: none;
+    }
+    .city {
+      position: absolute;
+      inset: auto 0 0;
+      height: min(42vh, 380px);
+      opacity: .62;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 5%, rgba(94, 78, 166, .2) 5.2% 5.5%, transparent 5.7% 9%),
+        linear-gradient(180deg, transparent, rgba(5, 5, 16, .98));
+      clip-path: polygon(0 45%, 7% 45%, 7% 28%, 15% 28%, 15% 50%, 22% 50%, 22% 14%, 31% 14%, 31% 43%, 39% 43%, 39% 24%, 47% 24%, 47% 53%, 55% 53%, 55% 7%, 64% 7%, 64% 39%, 73% 39%, 73% 19%, 81% 19%, 81% 46%, 89% 46%, 89% 29%, 96% 29%, 96% 43%, 100% 43%, 100% 100%, 0 100%);
+      border-top: 1px solid rgba(98, 212, 255, .38);
+    }
+    main {
+      position: relative;
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px 54px;
+      text-align: center;
+    }
+    .content { width: min(100%, 760px); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      content: "";
+    }
+    .eyebrow::after { transform: rotate(180deg); }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 10vw, 88px);
+      font-weight: 950;
+      letter-spacing: -.065em;
+      line-height: .96;
+      text-shadow: 0 0 36px rgba(192, 139, 255, .28);
+    }
+    h1 span {
+      display: block;
+      margin-top: 9px;
+      color: transparent;
+      background: linear-gradient(100deg, var(--cyan), #d7b7ff 46%, var(--pink));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .intro {
+      max-width: 510px;
+      margin: 23px auto 30px;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.65;
+    }
+    .enter {
+      display: inline-flex;
+      min-height: 62px;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 0 30px;
+      border: 1px solid rgba(255, 236, 167, .78);
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ffe18a, var(--gold));
+      box-shadow: 0 0 32px rgba(246, 201, 75, .24), inset 0 1px 0 rgba(255, 255, 255, .45);
+      color: #17101f;
+      font-size: 15px;
+      font-weight: 950;
+      letter-spacing: .08em;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .enter:hover { transform: translateY(-2px); box-shadow: 0 0 42px rgba(246, 201, 75, .4); }
+    .enter:focus-visible, .social a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .enter span { font-size: 20px; }
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 42px;
+    }
+    .social {
+      min-height: 43px;
+      padding: 0 15px;
+      border: 1px solid rgba(192, 139, 255, .27);
+      border-radius: 999px;
+      background: rgba(10, 10, 25, .68);
+      color: #eeebf8;
+      font-size: 13px;
+      font-weight: 750;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
+    }
+    .social:hover { border-color: var(--cyan); background: rgba(98, 212, 255, .09); color: white; }
+    footer { margin-top: 33px; color: #88839d; font-size: 11px; letter-spacing: .08em; }
+    @media (max-width: 520px) {
+      main { padding: 38px 18px 44px; }
+      .intro { margin: 18px auto 25px; }
+      .socials { gap: 8px; margin-top: 32px; }
+      .social { min-height: 41px; padding: 0 12px; font-size: 12px; }
+      footer { margin-top: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "TORIKO CITY G77",
+  "url": "https://torikocityg77.online",
+  "sameAs": [
+    "https://www.tiktok.com/@toriko.global.crew",
+    "https://youtube.com/@torikocityg77",
+    "https://www.instagram.com/info.torikobaba",
+    "https://www.threads.com/@info.torikobaba",
+    "https://facebook.com/people/T-kore-Riko-/61591020282992/",
+    "https://facebook.com/info.torikobaba"
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"><div class="city"></div></div>
+  <main>
+    <div class="content">
+      <p class="eyebrow">Oficiální doména</p>
+      <h1>TORIKO CITY <span>G77</span></h1>
+      <p class="intro">Vstup do města, kde se každý příběh teprve začíná psát. Sleduj život Toriko City na našich sociálních sítích.</p>
+      <a class="enter" href="https://app.torikocityg77.online">VSTUP DO MĚSTA <span aria-hidden="true">↗</span></a>
+      <nav class="socials" aria-label="Sleduj Toriko City">
+        <a class="social" href="https://www.tiktok.com/@toriko.global.crew" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="social" href="https://youtube.com/@torikocityg77" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="social" href="https://www.instagram.com/info.torikobaba" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="social" href="https://www.threads.com/@info.torikobaba" target="_blank" rel="noopener noreferrer">Threads</a>
+        <a class="social" href="https://facebook.com/people/T-kore-Riko-/61591020282992/" target="_blank" rel="noopener noreferrer">Facebook · T-kore Riko</a>
+        <a class="social" href="https://facebook.com/info.torikobaba" target="_blank" rel="noopener noreferrer">Facebook · Info Toriko</a>
+      </nav>
+      <footer>TORIKO CITY G77 · OFICIÁLNÍ WEB</footer>
+    </div>
+  </main>
+</body>
+</html>
